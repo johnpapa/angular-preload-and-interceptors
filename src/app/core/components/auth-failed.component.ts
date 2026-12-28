@@ -15,7 +15,6 @@ import { RouterLink } from '@angular/router';
       </div>
     </div>
   `,
-    standalone: true,
-    imports: [RouterLink],
+    imports: [RouterLink]
 })
 export class AuthFailedComponent {}

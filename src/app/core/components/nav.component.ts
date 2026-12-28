@@ -52,8 +52,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       </div>
     </nav>
   `,
-    standalone: true,
-    imports: [RouterLink, RouterLinkActive],
+    imports: [RouterLink, RouterLinkActive]
 })
 export class NavComponent {
   constructor(private preloadOnDemandService: OnDemandPreloadService) {}

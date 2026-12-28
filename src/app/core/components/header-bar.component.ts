@@ -16,7 +16,6 @@ import { HeaderBarBrandComponent } from './header-bar-brand.component';
       </nav>
     </header>
   `,
-    standalone: true,
-    imports: [HeaderBarBrandComponent, HeaderBarLinksComponent],
+    imports: [HeaderBarBrandComponent, HeaderBarLinksComponent]
 })
 export class HeaderBarComponent {}

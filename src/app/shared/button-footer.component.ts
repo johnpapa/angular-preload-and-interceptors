@@ -15,8 +15,7 @@ import { NgClass } from '@angular/common';
       <i [ngClass]="iconClasses"></i> <span>{{ label }}</span>
     </button>
   `,
-    standalone: true,
-    imports: [NgClass],
+    imports: [NgClass]
 })
 export class ButtonFooterComponent implements OnInit {
   @Input() label;

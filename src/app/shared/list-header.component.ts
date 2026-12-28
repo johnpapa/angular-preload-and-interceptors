@@ -16,8 +16,7 @@ import { NgIf } from '@angular/common';
       </button>
     </div>
   `,
-    standalone: true,
-    imports: [NgIf],
+    imports: [NgIf]
 })
 export class ListHeaderComponent implements OnInit {
   @Input() title: string;

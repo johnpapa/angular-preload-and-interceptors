@@ -20,8 +20,7 @@ import { NgClass } from '@angular/common';
       </div>
     </div>
   `,
-    standalone: true,
-    imports: [NgClass],
+    imports: [NgClass]
 })
 export class ModalComponent implements OnInit {
   @Input() message;

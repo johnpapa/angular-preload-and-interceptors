@@ -43,7 +43,6 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       ></app-modal>
     </div>
   `,
-    standalone: true,
     imports: [
         ListHeaderComponent,
         NgIf,
@@ -51,7 +50,7 @@ import { ListHeaderComponent } from '../shared/list-header.component';
         VillainDetailComponent,
         ModalComponent,
         AsyncPipe,
-    ],
+    ]
 })
 export class VillainsComponent implements OnInit, CanComponentDeactivate {
   selected: Villain;

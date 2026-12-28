@@ -18,13 +18,12 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       </div>
     </div>
   `,
-    standalone: true,
     imports: [
         ListHeaderComponent,
         NgIf,
         MovieListComponent,
         AsyncPipe,
-    ],
+    ]
 })
 export class MoviesComponent implements OnInit {
   movies$: Observable<Movie[]>;

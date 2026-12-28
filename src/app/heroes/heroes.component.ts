@@ -9,8 +9,8 @@ import { AsyncPipe } from '@angular/common';
 import { ListHeaderComponent } from '../shared/list-header.component';
 
 @Component({
-  selector: 'app-heroes',
-  template: `
+    selector: 'app-heroes',
+    template: `
     <div class="content-container">
       <app-list-header
         title="Heroes"
@@ -46,8 +46,7 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       ></app-modal>
     </div>
   `,
-  standalone: true,
-  imports: [ListHeaderComponent, HeroListComponent, HeroDetailComponent, ModalComponent, AsyncPipe],
+    imports: [ListHeaderComponent, HeroListComponent, HeroDetailComponent, ModalComponent, AsyncPipe]
 })
 export class HeroesComponent implements OnInit {
   selected: Hero;

@@ -79,12 +79,11 @@ import { NgIf } from '@angular/common';
     </div>
   `,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         NgIf,
         FormsModule,
         ButtonFooterComponent,
-    ],
+    ]
 })
 export class VillainDetailComponent implements OnChanges {
   @Input() villain: Villain;

@@ -40,12 +40,11 @@ import { NgFor } from '@angular/common';
     </ul>
   `,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
         NgFor,
         CardContentComponent,
         ButtonFooterComponent,
-    ],
+    ]
 })
 export class VillainListComponent {
   @Input() villains: Villain[];

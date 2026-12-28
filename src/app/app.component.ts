@@ -7,10 +7,9 @@ import { NavComponent } from './core/components/nav.component';
 import { HeaderBarComponent } from './core/components/header-bar.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [HeaderBarComponent, NavComponent, RouterOutlet],
-  template: `
+    selector: 'app-root',
+    imports: [HeaderBarComponent, NavComponent, RouterOutlet],
+    template: `
     <div>
       <app-header-bar></app-header-bar>
       <div class="section columns">
@@ -25,7 +24,7 @@ import { HeaderBarComponent } from './core/components/header-bar.component';
         </main>
       </div>
     </div>
-  `,
+  `
 })
 export class AppComponent {
   busy = false;

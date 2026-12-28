@@ -56,8 +56,7 @@ const captains = console;
       </footer>
     </div>
   `,
-    standalone: true,
-    imports: [FormsModule, ButtonFooterComponent],
+    imports: [FormsModule, ButtonFooterComponent]
 })
 export class SignInComponent implements OnDestroy {
   private subs = new Subscription();

@@ -18,8 +18,7 @@ import { NgFor } from '@angular/common';
     </ul>
   `,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [NgFor, CardContentComponent],
+    imports: [NgFor, CardContentComponent]
 })
 export class MovieListComponent {
   @Input() movies: Movie[];
