@@ -15,19 +15,19 @@
     "node": ">=20.0.0"
   },
   "dependencies": {
-    "@angular/animations": "^20.3.36",
-    "@angular/common": "^20.3.36",
-    "@angular/compiler": "^20.3.36",
-    "@angular/core": "^20.3.36",
-    "@angular/forms": "^20.3.36",
-    "@angular/platform-browser": "^20.3.36",
-    "@angular/platform-browser-dynamic": "^20.3.36",
-    "@angular/router": "^20.3.36",
-    "@ngrx/data": "^20.1.0",
-    "@ngrx/effects": "^20.1.0",
-    "@ngrx/entity": "^20.1.0",
-    "@ngrx/store": "^20.1.0",
-    "@ngrx/store-devtools": "^20.1.0",
+    "@angular/animations": "^21.2.28",
+    "@angular/common": "^21.2.28",
+    "@angular/compiler": "^21.2.28",
+    "@angular/core": "^21.2.28",
+    "@angular/forms": "^21.2.28",
+    "@angular/platform-browser": "^21.2.28",
+    "@angular/platform-browser-dynamic": "^21.2.28",
+    "@angular/router": "^21.2.28",
+    "@ngrx/data": "^21.1.1",
+    "@ngrx/effects": "^21.1.1",
+    "@ngrx/entity": "^21.1.1",
+    "@ngrx/store": "^21.1.1",
+    "@ngrx/store-devtools": "^21.1.1",
     "bulma": "^0.9.2",
     "core-js": "^2.5.4",
     "rxjs": "~7.5.0",
@@ -35,17 +35,17 @@
     "zone.js": "~0.15.1",
     "express": "^4.16.4",
     "font-awesome": "^4.7.0",
-    "@ngrx/operators": "^20.1.0"
+    "@ngrx/operators": "^21.1.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^20.3.43",
-    "@angular/cli": "^20.3.43",
-    "@angular/compiler-cli": "^20.3.36",
-    "@angular/language-service": "^20.3.36",
+    "@angular-devkit/build-angular": "^21.2.34",
+    "@angular/cli": "^21.2.34",
+    "@angular/compiler-cli": "^21.2.28",
+    "@angular/language-service": "^21.2.28",
     "concurrently": "^6.0.0",
     "json-server-auth": "^2.0.2",
     "json-server-reset": "^1.0.0",
     "source-map-explorer": "^2.5.2",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.3"
   }
 }

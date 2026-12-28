@@ -5,12 +5,12 @@ import { VillainService } from './villain.service';
 import { ModalComponent } from '../shared/modal.component';
 import { VillainDetailComponent } from './villain-detail.component';
 import { VillainListComponent } from './villain-list.component';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ListHeaderComponent } from '../shared/list-header.component';
 
 @Component({
-    selector: 'app-villains',
-    template: `
+  selector: 'app-villains',
+  template: `
     <div class="content-container">
       <app-list-header
         title="Villains"
@@ -18,20 +18,24 @@ import { ListHeaderComponent } from '../shared/list-header.component';
         (refresh)="getVillains()"
       ></app-list-header>
       <div class="columns is-multiline is-variable">
-        <div class="column is-8" *ngIf="villains$ | async as villains">
-          <app-villain-list
-            *ngIf="!selected"
-            [villains]="villains"
-            (selected)="select($event)"
-            (deleted)="askToDelete($event)"
-          ></app-villain-list>
-          <app-villain-detail
-            *ngIf="selected"
-            [villain]="selected"
-            (unselect)="clear()"
-            (save)="save($event)"
-          ></app-villain-detail>
-        </div>
+        @if (villains$ | async; as villains) {
+          <div class="column is-8">
+            @if (!selected) {
+              <app-villain-list
+                [villains]="villains"
+                (selected)="select($event)"
+                (deleted)="askToDelete($event)"
+              ></app-villain-list>
+            }
+            @if (selected) {
+              <app-villain-detail
+                [villain]="selected"
+                (unselect)="clear()"
+                (save)="save($event)"
+              ></app-villain-detail>
+            }
+          </div>
+        }
       </div>
 
       <app-modal
@@ -43,14 +47,13 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       ></app-modal>
     </div>
   `,
-    imports: [
-        ListHeaderComponent,
-        NgIf,
-        VillainListComponent,
-        VillainDetailComponent,
-        ModalComponent,
-        AsyncPipe,
-    ]
+  imports: [
+    ListHeaderComponent,
+    VillainListComponent,
+    VillainDetailComponent,
+    ModalComponent,
+    AsyncPipe,
+  ],
 })
 export class VillainsComponent implements OnInit, CanComponentDeactivate {
   selected: Villain;

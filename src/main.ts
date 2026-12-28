@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 
 import { environment } from './environments/environment';
 import { AppComponent } from './app/app.component';
@@ -16,6 +16,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideZoneChangeDetection(),
     importProvidersFrom(BrowserModule, AppStoreModule, externalModules),
     httpInterceptorProviders,
     provideHttpClient(withInterceptorsFromDi()),
@@ -25,7 +26,7 @@ bootstrapApplication(AppComponent, {
       // Enable route tracing
       // withDebugTracing(),
       // Set the preloading strategy
-      withPreloading(NoPreloading)
+      withPreloading(NoPreloading),
     ),
     /**
      * Preloading strategies:
