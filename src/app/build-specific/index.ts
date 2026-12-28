@@ -1,3 +1,4 @@
+import { Provider } from '@angular/core';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 
 /**
@@ -9,3 +10,5 @@ export const externalModules = [
     maxAge: 25,
   }),
 ];
+
+export const externalProviders: Provider[] = [];

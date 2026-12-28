@@ -18,7 +18,8 @@ export const routes: Routes = [
     path: 'heroes',
     loadChildren: () => import('./heroes/routes').then((m) => m.routes),
     canActivate: [isAuthenticatedGuard],
-    // data: { preload: true },
+    // OptInPreloadStrategy preloads only the routes marked like this
+    data: { preload: true },
   },
   {
     path: 'villains',

@@ -6,6 +6,7 @@ import {
   OnDemandPreloadService,
   OnDemandPreloadStrategy,
   OptInPreloadStrategy,
+  preloadChoice,
 } from '.';
 
 describe('preload strategies', () => {
@@ -15,6 +16,12 @@ describe('preload strategies', () => {
   beforeEach(() => {
     load.mockClear();
     vi.spyOn(console, 'log').mockImplementation(() => {});
+  });
+
+  it('come from the address, with no preloading as the default', () => {
+    expect(preloadChoice('?preload=opt-in').strategy).toBe(OptInPreloadStrategy);
+    expect(preloadChoice('').key).toBe('none');
+    expect(preloadChoice('?preload=nonsense').key).toBe('none');
   });
 
   describe('OptInPreloadStrategy', () => {
