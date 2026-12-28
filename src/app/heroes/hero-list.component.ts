@@ -4,8 +4,8 @@ import { ButtonFooterComponent } from '../shared/button-footer.component';
 import { CardContentComponent } from '../shared/card-content.component';
 
 @Component({
-  selector: 'app-hero-list',
-  template: `
+    selector: 'app-hero-list',
+    template: `
     <ul class="list">
       @for(hero of heroes; track hero.id) {
       <li role="presentation">
@@ -34,9 +34,8 @@ import { CardContentComponent } from '../shared/card-content.component';
       }
     </ul>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [CardContentComponent, ButtonFooterComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [CardContentComponent, ButtonFooterComponent]
 })
 export class HeroListComponent {
   @Input() heroes: Hero[];

@@ -13,8 +13,8 @@ import { ButtonFooterComponent } from '../shared/button-footer.component';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-hero-detail',
-  template: `
+    selector: 'app-hero-detail',
+    template: `
     <div class="card edit-detail">
       <header class="card-header">
         <p class="card-header-title">
@@ -79,9 +79,8 @@ import { FormsModule } from '@angular/forms';
       </footer>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [FormsModule, ButtonFooterComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [FormsModule, ButtonFooterComponent]
 })
 export class HeroDetailComponent implements OnChanges {
   @Input() hero: Hero;

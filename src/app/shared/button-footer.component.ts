@@ -1,9 +1,16 @@
-import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  EventEmitter,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { NgClass } from '@angular/common';
 
 @Component({
-    selector: 'app-button-footer',
-    template: `
+  selector: 'app-button-footer',
+  template: `
     <button
       class="link"
       [ngClass]="className"
@@ -15,8 +22,8 @@ import { NgClass } from '@angular/common';
       <i [ngClass]="iconClasses"></i> <span>{{ label }}</span>
     </button>
   `,
-    standalone: true,
-    imports: [NgClass],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [NgClass],
 })
 export class ButtonFooterComponent implements OnInit {
   @Input() label;

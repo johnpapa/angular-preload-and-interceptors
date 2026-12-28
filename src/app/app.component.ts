@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BusyService } from './core/busy.service';
 import { delay, observeOn } from 'rxjs/operators';
 import { asapScheduler } from 'rxjs';
@@ -8,8 +8,8 @@ import { HeaderBarComponent } from './core/components/header-bar.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [HeaderBarComponent, NavComponent, RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div>
       <app-header-bar></app-header-bar>

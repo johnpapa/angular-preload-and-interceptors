@@ -1,4 +1,4 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 
 import { environment } from './environments/environment';
 import { AppComponent } from './app/app.component';
@@ -6,7 +6,7 @@ import { routes } from './app/router';
 import { NoPreloading, provideRouter, withDebugTracing, withPreloading } from '@angular/router';
 import { externalModules } from './app/build-specific';
 import { AppStoreModule } from './app/store/store.module';
-import { withInterceptorsFromDi, provideHttpClient } from '@angular/common/http';
+import { withInterceptorsFromDi, provideHttpClient, withXhr } from '@angular/common/http';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { httpInterceptorProviders } from './app/core';
 
@@ -16,16 +16,17 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
+    provideZoneChangeDetection(),
     importProvidersFrom(BrowserModule, AppStoreModule, externalModules),
     httpInterceptorProviders,
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(
       // Provide the routes
       routes,
       // Enable route tracing
       // withDebugTracing(),
       // Set the preloading strategy
-      withPreloading(NoPreloading)
+      withPreloading(NoPreloading),
     ),
     /**
      * Preloading strategies:

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Hero } from '../core';
 import { HeroService } from './hero.service';
@@ -18,22 +18,22 @@ import { ListHeaderComponent } from '../shared/list-header.component';
         (refresh)="getHeroes()"
       ></app-list-header>
       <div class="columns is-multiline is-variable">
-        @if(heroes$ | async; as heroes){
-        <div class="column is-8">
-          @if(selected){
-          <app-hero-detail
-            [hero]="selected"
-            (unselect)="clear()"
-            (save)="save($event)"
-          ></app-hero-detail>
-          } @else {
-          <app-hero-list
-            [heroes]="heroes"
-            (selected)="select($event)"
-            (deleted)="askToDelete($event)"
-          ></app-hero-list>
-          }
-        </div>
+        @if (heroes$ | async; as heroes) {
+          <div class="column is-8">
+            @if (selected) {
+              <app-hero-detail
+                [hero]="selected"
+                (unselect)="clear()"
+                (save)="save($event)"
+              ></app-hero-detail>
+            } @else {
+              <app-hero-list
+                [heroes]="heroes"
+                (selected)="select($event)"
+                (deleted)="askToDelete($event)"
+              ></app-hero-list>
+            }
+          </div>
         }
       </div>
 
@@ -46,7 +46,7 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       ></app-modal>
     </div>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ListHeaderComponent, HeroListComponent, HeroDetailComponent, ModalComponent, AsyncPipe],
 })
 export class HeroesComponent implements OnInit {

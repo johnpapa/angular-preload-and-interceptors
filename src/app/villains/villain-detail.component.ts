@@ -11,11 +11,10 @@ import {
 import { Villain } from '../core';
 import { ButtonFooterComponent } from '../shared/button-footer.component';
 import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
 
 @Component({
-    selector: 'app-villain-detail',
-    template: `
+  selector: 'app-villain-detail',
+  template: `
     <div class="card edit-detail">
       <header class="card-header">
         <p class="card-header-title">
@@ -25,17 +24,19 @@ import { NgIf } from '@angular/common';
       </header>
       <div class="card-content">
         <div class="content">
-          <div class="field" *ngIf="editingVillain.id">
-            <label class="label" for="id"> id </label>
-            <input
-              name="id"
-              class="input"
-              type="text"
-              [(ngModel)]="editingVillain.id"
-              placeholder="e.g. VillainColleen"
-              readOnly
-            />
-          </div>
+          @if (editingVillain.id) {
+            <div class="field">
+              <label class="label" for="id"> id </label>
+              <input
+                name="id"
+                class="input"
+                type="text"
+                [(ngModel)]="editingVillain.id"
+                placeholder="e.g. VillainColleen"
+                readOnly
+              />
+            </div>
+          }
           <div class="field">
             <label class="label" for="name"> name </label>
             <input
@@ -78,13 +79,8 @@ import { NgIf } from '@angular/common';
       </footer>
     </div>
   `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [
-        NgIf,
-        FormsModule,
-        ButtonFooterComponent,
-    ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FormsModule, ButtonFooterComponent],
 })
 export class VillainDetailComponent implements OnChanges {
   @Input() villain: Villain;

@@ -22,7 +22,7 @@ export class AuthInterceptor implements HttpInterceptor {
     console.log(`Adding Auth header`);
     console.groupEnd();
     // Pass on the cloned request instead of the original request.
-    return next.handle(authReq).pipe(this.handleErrors);
+    return next.handle(authReq).pipe((source) => this.handleErrors(source));
   }
 
   handleErrors(source: Observable<HttpEvent<any>>): Observable<HttpEvent<any>> {
