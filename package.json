@@ -6,8 +6,6 @@
     "start-ng": "ng serve --proxy-config proxy.conf.json --port 7626 --open",
     "start": "WWW=dist/angular-preload node server.js",
     "build": "ng build --configuration production",
-    "test": "ng test",
-    "lint": "ng lint",
     "map": "source-map-explorer dist/angular-preload/*es2015*.js*",
     "full-stack": "concurrently \"npm run backend\" \"npm run start-ng\"",
     "backend": "json-server-auth --watch db.json --routes routes.json --port 7627 --delay 1000 --middlewares ./node_modules/json-server-reset"
@@ -44,16 +42,9 @@
     "@angular/cli": "^18.2.6",
     "@angular/compiler-cli": "^18.2.6",
     "@angular/language-service": "^18.2.6",
-    "@types/jasmine": "~3.10.0",
     "concurrently": "^6.0.0",
-    "jasmine-core": "~4.0.0",
     "json-server-auth": "^2.0.2",
     "json-server-reset": "^1.0.0",
-    "karma": "~6.3.0",
-    "karma-chrome-launcher": "~3.1.0",
-    "karma-coverage": "~2.1.0",
-    "karma-jasmine": "~4.0.0",
-    "karma-jasmine-html-reporter": "~1.7.0",
     "source-map-explorer": "^2.5.2",
     "typescript": "~5.4.5"
   }
