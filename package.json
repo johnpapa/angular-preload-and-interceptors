@@ -8,7 +8,8 @@
     "build": "ng build --configuration production",
     "map": "source-map-explorer dist/angular-preload/*es2015*.js*",
     "full-stack": "concurrently \"npm run backend\" \"npm run start-ng\"",
-    "backend": "json-server-auth --watch db.json --routes routes.json --port 7627 --delay 1000 --middlewares ./node_modules/json-server-reset"
+    "backend": "json-server-auth --watch db.json --routes routes.json --port 7627 --delay 1000 --middlewares ./node_modules/json-server-reset ./wrap-data.js",
+    "test": "ng test --watch=false"
   },
   "private": true,
   "engines": {
@@ -24,15 +25,15 @@
     "@ngrx/data": "^22.0.1",
     "@ngrx/effects": "^22.0.1",
     "@ngrx/entity": "^22.0.1",
+    "@ngrx/operators": "^22.0.1",
     "@ngrx/store": "^22.0.1",
     "@ngrx/store-devtools": "^22.0.1",
     "bulma": "^0.9.2",
-    "rxjs": "~7.8.2",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.16.0",
     "express": "^4.16.4",
     "font-awesome": "^4.7.0",
-    "@ngrx/operators": "^22.0.1"
+    "rxjs": "~7.8.2",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.16.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",
@@ -40,9 +41,11 @@
     "@angular/compiler-cli": "^22.3.4",
     "@angular/language-service": "^22.3.4",
     "concurrently": "^6.0.0",
+    "jsdom": "^31.3.0",
     "json-server-auth": "^2.0.2",
     "json-server-reset": "^1.0.0",
     "source-map-explorer": "^2.5.2",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

@@ -13,10 +13,24 @@ by [John Papa](http://twitter.com/john_papa)
    cd tour
    ```
 
-1. Install the npm packages
+1. Install the npm packages. You need Node.js 22.22.3 or later in version 22, 24.15 or later in version 24, or version 26 and up.
+
+   ```bash
+   npm install
+   ```
+
+1. Run the app and its API
 
    ```bash
    npm run full-stack
+   ```
+
+   The app opens at <http://localhost:7626>. The sign in page is filled in for you.
+
+1. Run the tests
+
+   ```bash
+   npm test
    ```
 
 ## What's in the App
@@ -60,7 +74,9 @@ Here is a list of the features in this app:
 
 ### Why JSON Server?
 
-The app uses a JSON server for a backend by default. This allows you to run the code without needing any database engines or cloud accounts. It also supports authorized routes, which this app takes advantage of. iEnjoy!
+The app uses a JSON server for a backend by default. This allows you to run the code without needing any database engines or cloud accounts. It also supports authorized routes, which this app takes advantage of. Enjoy!
+
+Your edits are saved in `db.json`. Run `git checkout db.json` to undo them.
 
 ### Interceptors
 
@@ -108,7 +124,7 @@ export const httpInterceptorProviders = [
 
 ## Problems or Suggestions
 
-[Open an issue here](/issues)
+[Open an issue here](https://github.com/johnpapa/angular-preload-and-interceptors/issues)
 
 ## Resources
 
