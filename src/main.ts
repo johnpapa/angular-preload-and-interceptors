@@ -6,7 +6,7 @@ import { routes } from './app/router';
 import { NoPreloading, provideRouter, withDebugTracing, withPreloading } from '@angular/router';
 import { externalModules } from './app/build-specific';
 import { AppStoreModule } from './app/store/store.module';
-import { withInterceptorsFromDi, provideHttpClient } from '@angular/common/http';
+import { withInterceptorsFromDi, provideHttpClient, withXhr } from '@angular/common/http';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { httpInterceptorProviders } from './app/core';
 
@@ -19,7 +19,7 @@ bootstrapApplication(AppComponent, {
     provideZoneChangeDetection(),
     importProvidersFrom(BrowserModule, AppStoreModule, externalModules),
     httpInterceptorProviders,
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideRouter(
       // Provide the routes
       routes,

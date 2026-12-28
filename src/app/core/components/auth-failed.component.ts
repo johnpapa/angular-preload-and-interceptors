@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    template: `
+  template: `
     <div class="content-container">
       <div class="content-title-group">
         <h2 class="title">Auth Failed</h2>
@@ -15,6 +15,7 @@ import { RouterLink } from '@angular/router';
       </div>
     </div>
   `,
-    imports: [RouterLink]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [RouterLink],
 })
 export class AuthFailedComponent {}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BusyService } from './core/busy.service';
 import { delay, observeOn } from 'rxjs/operators';
 import { asapScheduler } from 'rxjs';
@@ -7,9 +7,10 @@ import { NavComponent } from './core/components/nav.component';
 import { HeaderBarComponent } from './core/components/header-bar.component';
 
 @Component({
-    selector: 'app-root',
-    imports: [HeaderBarComponent, NavComponent, RouterOutlet],
-    template: `
+  selector: 'app-root',
+  imports: [HeaderBarComponent, NavComponent, RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
     <div>
       <app-header-bar></app-header-bar>
       <div class="section columns">
@@ -24,7 +25,7 @@ import { HeaderBarComponent } from './core/components/header-bar.component';
         </main>
       </div>
     </div>
-  `
+  `,
 })
 export class AppComponent {
   busy = false;

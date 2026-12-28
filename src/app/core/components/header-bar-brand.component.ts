@@ -1,10 +1,10 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SessionService } from '../session.service';
 
 @Component({
-    selector: 'app-header-bar-brand',
-    template: `
+  selector: 'app-header-bar-brand',
+  template: `
     <div class="navbar-brand">
       <a class="navbar-item" href="https://angular.io/" target="_blank" rel="noopener noreferrer">
         <i class="fab js-logo fa-angular fa-2x" aria-hidden="true"></i>
@@ -27,7 +27,8 @@ import { SessionService } from '../session.service';
       </button>
     </div>
   `,
-    standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
 })
 export class HeaderBarBrandComponent implements OnDestroy {
   private subs = new Subscription();
@@ -35,7 +36,7 @@ export class HeaderBarBrandComponent implements OnDestroy {
 
   constructor(private sessionService: SessionService) {
     this.subs.add(
-      this.sessionService.sessionState$.subscribe((state) => (this.signinState = state.message))
+      this.sessionService.sessionState$.subscribe((state) => (this.signinState = state.message)),
     );
   }
 

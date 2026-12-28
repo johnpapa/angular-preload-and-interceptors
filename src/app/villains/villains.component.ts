@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CanComponentDeactivate, Villain } from '../core';
 import { VillainService } from './villain.service';
@@ -47,6 +47,7 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       ></app-modal>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ListHeaderComponent,
     VillainListComponent,

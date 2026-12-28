@@ -1,4 +1,11 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   selector: 'app-list-header',
@@ -17,6 +24,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
       </button>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 export class ListHeaderComponent implements OnInit {

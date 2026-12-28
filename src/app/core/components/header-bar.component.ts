@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HeaderBarLinksComponent } from './header-bar-links.component';
 import { HeaderBarBrandComponent } from './header-bar-brand.component';
 
 @Component({
-    selector: 'app-header-bar',
-    template: `
+  selector: 'app-header-bar',
+  template: `
     <header>
       <nav
         class="navbar has-background-dark is-dark"
@@ -16,6 +16,7 @@ import { HeaderBarBrandComponent } from './header-bar-brand.component';
       </nav>
     </header>
   `,
-    imports: [HeaderBarBrandComponent, HeaderBarLinksComponent]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [HeaderBarBrandComponent, HeaderBarLinksComponent],
 })
 export class HeaderBarComponent {}

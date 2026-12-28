@@ -1,8 +1,8 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-    selector: 'app-card-content',
-    template: `
+  selector: 'app-card-content',
+  template: `
     <div class="card-content">
       <div class="content">
         <div class="name">{{ name }}</div>
@@ -11,7 +11,8 @@ import { Component, OnInit, Input } from '@angular/core';
       </div>
     </div>
   `,
-    standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
 })
 export class CardContentComponent implements OnInit {
   @Input() name;

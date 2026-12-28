@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Movie } from '../core';
 import { MovieService } from './movie.service';
@@ -20,6 +20,7 @@ import { ListHeaderComponent } from '../shared/list-header.component';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ListHeaderComponent, MovieListComponent, AsyncPipe],
 })
 export class MoviesComponent implements OnInit {

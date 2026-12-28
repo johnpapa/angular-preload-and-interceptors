@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { map, mergeMap } from 'rxjs/operators';
@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 const captains = console;
 
 @Component({
-    template: `
+  template: `
     <div class="card signin">
       <header class="card-header">
         <p class="card-header-title">Sign In</p>
@@ -56,7 +56,8 @@ const captains = console;
       </footer>
     </div>
   `,
-    imports: [FormsModule, ButtonFooterComponent]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FormsModule, ButtonFooterComponent],
 })
 export class SignInComponent implements OnDestroy {
   private subs = new Subscription();
@@ -66,7 +67,7 @@ export class SignInComponent implements OnDestroy {
   constructor(
     private sessionService: SessionService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
   ) {}
 
   public get isLoggedIn(): boolean {
@@ -79,7 +80,7 @@ export class SignInComponent implements OnDestroy {
         .signin(this.email, this.password)
         .pipe(
           mergeMap((result) => this.route.queryParams),
-          map((qp) => qp['redirectTo'])
+          map((qp) => qp['redirectTo']),
         )
         .subscribe((redirectTo) => {
           if (this.sessionService.isLoggedIn) {
@@ -87,7 +88,7 @@ export class SignInComponent implements OnDestroy {
             const url = redirectTo ? [redirectTo] : ['/heroes'];
             this.router.navigate(url);
           }
-        })
+        }),
     );
   }
 
