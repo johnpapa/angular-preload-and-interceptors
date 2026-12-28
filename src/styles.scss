@@ -189,3 +189,15 @@ button.button.btn-preload-all {
   margin-left: 50px;
   min-width: 250px;
 }
+
+.preload-panel {
+  margin-top: 24px;
+  .menu-label {
+    display: block;
+    margin-bottom: 4px;
+  }
+  .preload-hint {
+    margin: 8px 0 16px;
+    font-size: 14px;
+  }
+}

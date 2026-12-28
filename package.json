@@ -9,7 +9,8 @@
     "map": "source-map-explorer dist/angular-preload/*es2015*.js*",
     "full-stack": "concurrently \"npm run backend\" \"npm run start-ng\"",
     "backend": "json-server-auth --watch db.json --routes routes.json --port 7627 --delay 1000 --middlewares ./node_modules/json-server-reset ./wrap-data.js",
-    "test": "ng test --watch=false"
+    "test": "ng test --watch=false",
+    "build:pages": "ng build --configuration production --base-href /angular-preload-and-interceptors/ && node -e \"fs.copyFileSync('dist/angular-preload/index.html', 'dist/angular-preload/404.html')\""
   },
   "private": true,
   "engines": {

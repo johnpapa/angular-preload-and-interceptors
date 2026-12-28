@@ -6,6 +6,7 @@
   },
   "compilerOptions": {
     "strict": false,
+    "resolveJsonModule": true,
     "importHelpers": true,
     "esModuleInterop": true,
     "outDir": "./dist/out-tsc",

@@ -4,6 +4,16 @@ This project was created to help represent a fundamental app written with Angula
 
 by [John Papa](http://twitter.com/john_papa)
 
+## Try it live
+
+**[Open the demo](https://johnpapa.github.io/angular-preload-and-interceptors/)**
+
+- Pick a preload strategy in the menu and watch the list of loaded bundles change.
+- Open the browser console to watch each request go through the interceptors.
+- Select **Sign in** to see Heroes and Villains. The form is filled in for you.
+
+The live demo uses sample data in the browser, so your edits last until you reload the page.
+
 ## Getting Started
 
 1. Clone this repository
@@ -71,6 +81,10 @@ Here is a list of the features in this app:
   - [x] Nav bar
 - [x] Props in and emit events out
 - [x] Environment variable for the API location
+
+### Production build
+
+`npm run build` makes a version that needs no API. `DemoBackend` answers from sample data after each request has gone through the interceptors. GitHub Actions publishes it to GitHub Pages on every change to `main`.
 
 ### Why JSON Server?
 
